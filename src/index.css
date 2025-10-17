@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Premium dark grey to champagne gold palette */
+    --background: 220 15% 10%;
+    --foreground: 45 15% 90%;
+
+    --card: 220 12% 13%;
+    --card-foreground: 45 15% 90%;
+
+    --popover: 220 14% 11%;
+    --popover-foreground: 45 15% 90%;
+
+    /* Champagne gold as primary */
+    --primary: 42 65% 58%;
+    --primary-foreground: 220 15% 10%;
+
+    /* Dark grey secondary */
+    --secondary: 220 10% 20%;
+    --secondary-foreground: 45 15% 90%;
+
+    --muted: 220 10% 18%;
+    --muted-foreground: 220 8% 55%;
+
+    /* Gold accent */
+    --accent: 45 70% 65%;
+    --accent-foreground: 220 15% 10%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 45 15% 95%;
+
+    --border: 220 10% 22%;
+    --input: 220 10% 16%;
+    --ring: 42 65% 58%;
+
+    --radius: 0.5rem;
+
+    /* Premium gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(220, 15%, 10%) 0%, hsl(220, 12%, 15%) 50%, hsl(220, 10%, 18%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(42, 65%, 58%) 0%, hsl(45, 70%, 65%) 100%);
+    --gradient-overlay: linear-gradient(180deg, rgba(26, 29, 35, 0) 0%, rgba(26, 29, 35, 0.8) 100%);
+    --gradient-button: linear-gradient(135deg, hsl(42, 65%, 58%) 0%, hsl(45, 70%, 65%) 100%);
+
+    /* Premium shadows */
+    --shadow-elegant: 0 20px 60px -15px rgba(0, 0, 0, 0.5);
+    --shadow-gold: 0 8px 32px -8px rgba(212, 175, 55, 0.3);
+    
+    /* Smooth transitions */
+    --transition-elegant: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-poppins;
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .transition-elegant {
+    transition: var(--transition-elegant);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .glass-effect {
+    background: rgba(26, 29, 35, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+  }
+
+  .glass-effect-light {
+    background: rgba(26, 29, 35, 0.3);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+  }
+  
+  .radial-rounded {
+    border-radius: 12px;
+  }
+  
+  @media (max-width: 768px) {
+    .glass-effect,
+    .glass-effect-light {
+      border-radius: 10px;
+    }
+    
+    .radial-rounded {
+      border-radius: 10px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .glass-effect,
+    .glass-effect-light {
+      border-radius: 8px;
+    }
+    
+    .radial-rounded {
+      border-radius: 8px;
+    }
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-primary-foreground font-semibold rounded-full shadow-gold hover:bg-primary/90 transition-elegant;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground font-semibold rounded-full border border-border hover:bg-secondary/80 transition-elegant;
+  }
+  
+  .gradient-button {
+    background: var(--gradient-button);
+    box-shadow: var(--shadow-gold);
+  }
+  
+  .gradient-button-variant {
+    background: var(--gradient-button);
+    box-shadow: var(--shadow-gold);
+  }
+}
